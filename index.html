@@ -196,6 +196,12 @@ Kembali ke Dashboard
 
 <sc-for list="{{sections}}" as="sec" hint-placeholder-count="4">
 <div id="{{sec.anchor}}" style="scroll-margin-top: 16px">
+<sc-if value="{{sec.hasSubHead}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 32px 0 0">
+<h3 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700; letter-spacing: 0.5px; color: #313336">{{sec.subHead}}</h3>
+<span style="font-size: 12px; line-height: 18px; color: #62686F">{{sec.subHeadNote}}</span>
+</div>
+</sc-if>
 <sc-if value="{{sec.hasHead}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: {{sec.headTop}} 0 16px">
 <div style="display: flex; align-items: center; gap: 8px">
@@ -207,7 +213,7 @@ Kembali ke Dashboard
 </sc-if>
 
 <sc-if value="{{sec.hasKpis}}" hint-placeholder-val="{{ true }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(200px, calc((100% - 64px) / 5))), 1fr)); gap: 16px">
+<div style="display: grid; grid-template-columns: {{sec.kpiGrid}}; gap: 16px">
 <sc-for list="{{sec.kpis}}" as="k" hint-placeholder-count="4">
 <button type="button" onClick="{{k.open}}" aria-label="Rincian {{k.label}}: {{k.value}}{{k.unitSmall}}" title="Klik untuk definisi indikator" style="position: relative; overflow: hidden; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: stretch; text-align: left; background: #094845; border: 1px solid #E4E5E7; border-radius: 16px; padding: 16px; min-height: 126px; min-width: 0; color: #FFFFFF; box-sizing: border-box">
 <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYxIiBoZWlnaHQ9IjE2MSIgdmlld0JveD0iMCAwIDE2MSAxNjEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xNDIgODRDMTUyLjQ5MyA4NCAxNjEgOTIuNTA2NiAxNjEgMTAzQzE2MSAxMTMuNDkzIDE1Mi40OTMgMTIyIDE0MiAxMjJIMTIyVjE0MkMxMjIgMTUyLjQ5MyAxMTMuNDkzIDE2MSAxMDMgMTYxQzkyLjUwNjYgMTYxIDg0IDE1Mi40OTMgODQgMTQyVjg0SDE0MloiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuMDQiPjwvcGF0aD4KPHBhdGggZD0iTTE0MiA3OEMxNTIuNDkzIDc4IDE2MSA2OS40OTM0IDE2MSA1OUMxNjEgNDguNTA2NiAxNTIuNDkzIDQwIDE0MiA0MEgxMjJWMjBDMTIyIDkuNTA2NTkgMTEzLjQ5MyAxIDEwMyAxQzkyLjUwNjYgMSA4NCA5LjUwNjU5IDg0IDIwVjc4SDE0MloiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuMDQiPjwvcGF0aD4KPHBhdGggZD0iTTc4IDE0MkM3OCAxNTIuNDkzIDY5LjQ5MzQgMTYxIDU5IDE2MUM0OC41MDY2IDE2MSA0MCAxNTIuNDkzIDQwIDE0Mkw0MCAxMjJMMjAgMTIyQzkuNTA2NTkgMTIyIDAuOTk5OTk5IDExMy40OTMgMC45OTk5OTkgMTAzQzEgOTIuNTA2NiA5LjUwNjU5IDg0IDIwIDg0TDc4IDg0TDc4IDE0MloiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuMDQiPjwvcGF0aD4KPHBhdGggZD0iTTc4IDIwQzc4IDkuNTA2NTkgNjkuNDkzNCAxIDU5IDFDNDguNTA2NiAxIDQwIDkuNTA2NTkgNDAgMjBMNDAgNDBMMjAgNDBDOS41MDY1OSA0MCAwLjk5OTk5OSA0OC41MDY2IDAuOTk5OTk5IDU5QzEgNjkuNDkzNCA5LjUwNjU5IDc4IDIwIDc4TDc4IDc4TDc4IDIwWiIgZmlsbD0id2hpdGUiIGZpbGwtb3BhY2l0eT0iMC4wNCI+PC9wYXRoPgo8Y2lyY2xlIGN4PSIxOSIgY3k9IjE5IiByPSIxOSIgZmlsbD0id2hpdGUiIGZpbGwtb3BhY2l0eT0iMC4wNCI+PC9jaXJjbGU+Cjwvc3ZnPg==" alt="" aria-hidden="true" style="position: absolute; right: -44px; top: 10px; width: 126px; height: 126px; pointer-events: none">
@@ -370,7 +376,7 @@ Kembali ke Dashboard
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
 <sc-for list="{{p.donut.labels}}" as="dl" hint-placeholder-count="3">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<span style="display: flex; gap: 8px; align-items: center; font-size: 12px; line-height: 15px; letter-spacing: 0.15px; color: #313336; min-width: 0"><span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: {{dl.color}}"></span>{{dl.label}}</span>
+<span style="display: flex; gap: 8px; align-items: center; font-size: 12px; line-height: 15px; letter-spacing: 0.15px; color: #313336; min-width: 0"><span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: {{dl.color}}"></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">{{dl.label}}<sc-if value="{{dl.hasSub}}" hint-placeholder-val="{{ false }}"><small style="font-size: 12px; line-height: 15px; color: #62686F">{{dl.sub}}</small></sc-if></span></span>
 <span style="white-space: nowrap"><strong style="font-size: 20px; line-height: 25px; font-weight: 700; letter-spacing: 0.5px; font-variant-numeric: tabular-nums">{{dl.value}}</strong> <small style="font-size: 16px; line-height: 20px; color: #62686F; font-weight: 700; letter-spacing: 0.5px">{{dl.pct}}</small></span>
 </div>
 </sc-for>
@@ -932,7 +938,9 @@ class Component extends DCLogic {
         dischargeMrs: died ? 6 : rnd(i, 19) < 0.12 ? null : Math.floor(rnd(i, 20) * 6),
         died: died,
         follow3: !died && rnd(i, 21) > 0.24 ? Math.floor(rnd(i, 22) * 6) : null,
-        follow6: !died && rnd(i, 23) > 0.32 ? Math.floor(rnd(i, 24) * 6) : null
+        follow6: !died && rnd(i, 23) > 0.32 ? Math.floor(rnd(i, 24) * 6) : null,
+        // Dummy LOS (hari, admisi → pulang/meninggal); ~6% tidak tercatat.
+        los: rnd(i, 41) < 0.06 ? null : died ? 1 + Math.floor(rnd(i, 42) * 9) : subtype === 'Iskemik' ? 3 + Math.floor(rnd(i, 42) * 9) : 5 + Math.floor(rnd(i, 42) * 13)
       };
     }).sort(function (a, b) { return a.admission.localeCompare(b.admission); });
     episodes.forEach(function (e, index) {
@@ -944,8 +952,11 @@ class Component extends DCLogic {
     });
 
     // gran: 'month' | 'quarter' (agregasi tren); picks: selected month (0–11) or quarter (0–3) indices, empty = all.
-    const defaultFilters = { start: '2026-01-01', end: '2026-12-31', province: 'all', city: 'all', facility: 'all', ages: [], gender: 'all', gran: 'month', picks: [] };
+    const defaultFilters = { start: '2026-01-01', end: '2026-12-31', province: 'all', city: 'all', facility: 'all', ages: [], gender: 'all', strokeType: 'all', gran: 'month', picks: [] };
     const hospitalFor = function (e) { return hmap[e.facilityId]; };
+    // Filter Jenis Stroke: Hemoragik = intraserebral/intrakranial (I61–I62); Subarachnoid (I60) dipisah.
+    const strokeTypes = [['all', 'Semua Jenis Stroke', ''], ['Iskemik', 'Iskemik', 'ICD-10 I63'], ['Hemoragik', 'Hemoragik', 'ICD-10 I61–I62'], ['Subarachnoid', 'Subarachnoid', 'ICD-10 I60']];
+    const strokeTypeOf = function (e) { return e.subtype === 'Intraserebral' ? 'Hemoragik' : e.subtype; };
     const monthsOf = function (f) {
       if (!f.picks || !f.picks.length) return null;
       const set = {}; f.picks.forEach(function (k) { if (f.gran === 'quarter') { set[k * 3] = set[k * 3 + 1] = set[k * 3 + 2] = true; } else set[k] = true; });
@@ -955,7 +966,7 @@ class Component extends DCLogic {
       const months = monthsOf(f); const ages = f.ages || [];
       return data.filter(function (e) {
         const d = e.admission.slice(0, 10);
-        return d >= f.start && d <= f.end && (!months || months[Number(d.slice(5, 7)) - 1]) && (f.province === 'all' || e.province === f.province) && (f.city === 'all' || e.regency === f.city) && (f.facility === 'all' || e.facilityId === f.facility) && (!ages.length || ages.indexOf(ageGroup(e.age)) >= 0) && (f.gender === 'all' || e.gender === f.gender);
+        return d >= f.start && d <= f.end && (!months || months[Number(d.slice(5, 7)) - 1]) && (f.province === 'all' || e.province === f.province) && (f.city === 'all' || e.regency === f.city) && (f.facility === 'all' || e.facilityId === f.facility) && (!ages.length || ages.indexOf(ageGroup(e.age)) >= 0) && (f.gender === 'all' || e.gender === f.gender) && (!f.strokeType || f.strokeType === 'all' || strokeTypeOf(e) === f.strokeType);
       });
     };
     const ratio = function (numerator, denominator, unknown) { return { numerator: numerator, denominator: denominator, unknown: unknown || 0, value: denominator ? numerator / denominator * 100 : null }; };
@@ -985,7 +996,8 @@ class Component extends DCLogic {
       const newCases = data.filter(function (e) { return !e.recurrent; });
       const onsetEligible = data.filter(function (e) { const t = minuteDiff(e.onset, e.admission); return t !== null && t < 270; });
       const validCt = onsetEligible.filter(function (e) { return minuteDiff(e.admission, e.ct) !== null; });
-      const ischemic = onsetEligible.filter(function (e) { return e.stroke === 'Iskemik'; });
+      const ischemic = data.filter(function (e) { return e.stroke === 'Iskemik'; });
+      const losRows = data.filter(function (e) { return e.los !== null && e.los !== undefined; });
       const treated = data.filter(function (e) { return !!e.thrombolysis; });
       const validNeedle = treated.filter(function (e) { return minuteDiff(e.admission, e.thrombolysis) !== null; });
       // PRD 5.7.3: mRS 0–2 vs ≥3 saat pulang; denominator = pasien dengan skor mRS pulang tercatat (meninggal = mRS 6).
@@ -996,7 +1008,8 @@ class Component extends DCLogic {
         mortality: ratio(data.filter(function (e) { return e.died; }).length, data.length),
         mortByType: ['Iskemik', 'Intraserebral', 'Subarachnoid'].reduce(function (o, t) { const g = data.filter(function (e) { return e.subtype === t; }); o[t] = ratio(g.filter(function (e) { return e.died; }).length, g.length); return o; }, {}),
         ct: ratio(validCt.filter(function (e) { return ctStatus(e) === '≤30 menit'; }).length, validCt.length, data.filter(function (e) { return ctStatus(e) === 'Tidak diketahui'; }).length),
-        therapy: ratio(ischemic.filter(function (e) { return !!e.thrombolysis; }).length, ischemic.length, data.filter(function (e) { return e.stroke === 'Iskemik' && minuteDiff(e.onset, e.admission) === null; }).length),
+        therapy: ratio(ischemic.filter(function (e) { return !!e.thrombolysis; }).length, ischemic.length),
+        los: { value: average(losRows.map(function (e) { return e.los; })), n: losRows.length, missing: data.length - losRows.length },
         needle: ratio(validNeedle.filter(function (e) { return needleStatus(e) === '≤60 menit'; }).length, validNeedle.length, treated.length - validNeedle.length),
         nihss: ratio(data.filter(function (e) { return e.nihss !== null; }).length, data.length),
         preMrs: ratio(data.filter(function (e) { return e.preMrs !== null; }).length, data.length),
@@ -1026,7 +1039,7 @@ class Component extends DCLogic {
           mortIsk: s.mortByType.Iskemik.value, mortHem: s.mortByType.Intraserebral.value, mortSah: s.mortByType.Subarachnoid.value,
           nIsk: s.mortByType.Iskemik.denominator, nHem: s.mortByType.Intraserebral.denominator, nSah: s.mortByType.Subarachnoid.denominator,
           ct: s.ct.value, therapy: s.therapy.value, needle: s.needle.value, nihss: s.nihss.value, preMrs: s.preMrs.value,
-          meanCt: s.meanCt, meanNeedle: s.meanNeedle, follow3: s.follow3.value, follow6: s.follow6.value
+          meanCt: s.meanCt, meanNeedle: s.meanNeedle, los: s.los.value, follow3: s.follow3.value, follow6: s.follow6.value
         });
         if (rows.length > 120) break;
       }
@@ -1078,8 +1091,9 @@ class Component extends DCLogic {
       meanAge: 'Jumlah usia pada episode stroke baru dibagi jumlah episode stroke baru dengan usia tersedia.',
       mortality: 'Jumlah episode dengan kematian selama rawat inap dibagi seluruh episode stroke yang dirawat pada periode admisi terpilih (PRD 5.7.3). Per jenis stroke: pembilang dan penyebut sama-sama dibatasi pada jenis itu (ICD-10 I63 iskemik, I61–I62 hemoragik, I60 subarachnoid).',
       ct: 'Pasien dengan onset <4,5 jam dan CT-Scan valid ≤30 menit sejak kedatangan dibagi pasien onset <4,5 jam dengan timestamp evaluasi valid. Timestamp hilang tidak dihitung sebagai kegagalan.',
-      therapy: 'Pasien stroke iskemik onset <4,5 jam yang menerima trombolisis dibagi seluruh pasien stroke iskemik onset <4,5 jam (PRD 5.7.2). Status terapi tidak tercatat dihitung sebagai tidak dilakukan; onset tidak diketahui tidak masuk kohort.',
-      needle: 'Pasien trombolisis dengan Door-to-Needle ≤60 menit dibagi pasien trombolisis dengan timestamp kedatangan dan terapi valid.',
+      therapy: 'Jumlah pasien stroke iskemik yang mendapatkan trombolisis dibagi jumlah kasus stroke iskemik × 100%. Status terapi tidak tercatat dihitung sebagai tidak dilakukan. Hanya berlaku untuk stroke iskemik.',
+      needle: 'Pasien trombolisis dengan Door-to-Needle ≤60 menit dibagi pasien trombolisis dengan timestamp kedatangan dan terapi valid. Hanya berlaku untuk stroke iskemik.',
+      los: 'Rerata lama rawat inap (hari) dari tanggal admisi hingga pulang atau meninggal pada episode stroke dengan LOS tercatat. Semakin rendah semakin baik. Target ≤7 hari hanya berlaku untuk stroke iskemik.',
       nihss: 'Episode dengan NIHSS admisi tercatat dibagi seluruh episode stroke terpilih.',
       preMrs: 'Episode dengan mRS pre-admisi tercatat dibagi seluruh episode stroke terpilih.',
       meanCt: 'Rerata menit dari kedatangan hingga CT-Scan pada seluruh episode dengan timestamp CT valid. Berbeda dari proporsi CT ≤30 menit pada kohort onset <4,5 jam.',
@@ -1088,9 +1102,9 @@ class Component extends DCLogic {
       follow3: 'mRS 0–2 dibagi hasil follow-up 3 bulan tersedia pada episode yang hidup saat pulang dan telah eligible per 28 Oktober 2026. Agregasi triwulanan berdasarkan kohort tanggal admisi; hasil hilang bukan luaran buruk.',
       follow6: 'mRS 0–2 dibagi hasil follow-up 6 bulan tersedia pada episode yang hidup saat pulang dan telah eligible per 28 Oktober 2026. Agregasi semesteran berdasarkan kohort tanggal admisi; hasil hilang bukan luaran buruk.'
     };
-    const defLabels = { total: 'Total kasus', newCases: 'Kasus baru', meanAge: 'Rerata usia', mortality: 'Mortalitas', ct: 'CT-Scan ≤30 menit', therapy: 'Trombolisis', needle: 'Door-to-Needle ≤60 menit', nihss: 'NIHSS', preMrs: 'mRS pre-admisi', meanCt: 'Rerata CT-Scan', meanNeedle: 'Rerata Door-to-Needle', discharge: 'mRS saat pulang', follow3: 'Follow-up 3 bulan', follow6: 'Follow-up 6 bulan' };
+    const defLabels = { total: 'Total kasus', newCases: 'Kasus baru', meanAge: 'Rerata usia', mortality: 'Mortalitas', ct: 'CT-Scan ≤30 menit', therapy: 'Trombolisis', needle: 'Door-to-Needle ≤60 menit', nihss: 'NIHSS', preMrs: 'mRS pre-admisi', meanCt: 'Rerata CT-Scan', meanNeedle: 'Rerata Door-to-Needle', los: 'Length of Stay (LOS)', discharge: 'mRS saat pulang', follow3: 'Follow-up 3 bulan', follow6: 'Follow-up 6 bulan' };
 
-    this._lib = { REGS: REGS, PROVINCES: PROVINCES, regProv: regProv, regName: regName, reporting: reporting, SNAPSHOT: SNAPSHOT, hospitals: hospitals, ageGroups: ageGroups, ageNames: ageNames, ageGroup: ageGroup, episodes: episodes, defaultFilters: defaultFilters, hospitalFor: hospitalFor, filterEpisodes: filterEpisodes, statistics: statistics, grouped: grouped, timeSeries: timeSeries, ctStatus: ctStatus, needleStatus: needleStatus, followEligibility: followEligibility, casesCsv: casesCsv, number: number, ratioDetail: ratioDetail, slotLabels: slotLabels, periodRange: periodRange, switchMode: switchMode, formatDate: formatDate, formatRange: formatRange, toISODate: toISODate, previousWindow: previousWindow, definitions: definitions, defLabels: defLabels };
+    this._lib = { REGS: REGS, PROVINCES: PROVINCES, regProv: regProv, regName: regName, reporting: reporting, SNAPSHOT: SNAPSHOT, hospitals: hospitals, ageGroups: ageGroups, ageNames: ageNames, ageGroup: ageGroup, episodes: episodes, defaultFilters: defaultFilters, hospitalFor: hospitalFor, filterEpisodes: filterEpisodes, statistics: statistics, grouped: grouped, timeSeries: timeSeries, ctStatus: ctStatus, needleStatus: needleStatus, followEligibility: followEligibility, casesCsv: casesCsv, number: number, ratioDetail: ratioDetail, slotLabels: slotLabels, periodRange: periodRange, switchMode: switchMode, formatDate: formatDate, formatRange: formatRange, toISODate: toISODate, previousWindow: previousWindow, definitions: definitions, defLabels: defLabels, strokeTypes: strokeTypes, strokeTypeOf: strokeTypeOf };
     return this._lib;
   }
 
@@ -1135,7 +1149,7 @@ class Component extends DCLogic {
     const id = 'ln' + (this._lineSeq = (this._lineSeq || 0) + 1);
     const n = rows.length; const vals = [];
     rows.forEach(function (r) { series.forEach(function (s) { const v = r[s.key]; if (v !== null && v !== undefined) vals.push(v); }); });
-    const sc = unit === '%' && !opts.autoScale ? { max: 100, step: 20 } : this.nice(Math.max.apply(null, [1].concat(vals)));
+    const sc = unit === '%' && !opts.autoScale ? { max: 100, step: 20 } : this.nice(Math.max.apply(null, [1].concat(vals, opts.target !== undefined && opts.target !== null ? [opts.target] : [])));
     // Kanker axis: 6 gridlines (5 intervals), same as the Figma charts.
     const ticks = [5, 4, 3, 2, 1, 0].map(function (k) { return { label: L.number(sc.step * k, 1), top: (100 - k * 20) + '%' }; });
     // Axis shows the month only when every point is in the same year; the tooltip keeps the full year ("Jul 2026").
@@ -1209,7 +1223,7 @@ class Component extends DCLogic {
       const g = { color: colorAt(it, i), dash: Math.max(len - gap, 0).toFixed(2) + ' ' + circ.toFixed(2), offset: (-cum).toFixed(2) };
       cum += len; return g;
     });
-    const labels = items.map(function (it, i) { return { label: it.label, color: colorAt(it, i), value: L.number(it.value, 0), pct: '(' + L.number(it.value / sum * 100, 0) + '%)' }; });
+    const labels = items.map(function (it, i) { return { label: it.label, hasSub: !!it.sub, sub: it.sub || '', color: colorAt(it, i), value: L.number(it.value, 0), pct: '(' + L.number(it.value / sum * 100, 0) + '%)' }; });
     return { segs: segs, labels: labels, total: total, label: label, stack: false, side: true, n: labels.length };
   }
 
@@ -1232,11 +1246,13 @@ class Component extends DCLogic {
     return { label: label, value: value, sub: opts.sub || '', dot: opts.dot || '', hasDot: !!opts.dot, indent: opts.dot ? '18px' : '0px', divider: '1px solid #E4E5E7' };
   }
 
-  stackModel(rows) {
-    const L = this.L();
-    const COLORS = ['#0D6B67', '#16B3AC', '#8FDCD7', '#FFD08A', '#FF8806', '#D93636', '#3A3D42'];
-    const FG = ['#FFFFFF', '#FFFFFF', '#0D3B39', '#4A3200', '#311A00', '#FFFFFF', '#FFFFFF'];
-    const TEXT = ['Tidak ada gejala', 'Tidak ada disabilitas berarti', 'Disabilitas ringan', 'Disabilitas sedang', 'Disabilitas agak berat', 'Disabilitas berat (bedridden)', 'Meninggal dunia'];
+  // cats (opsional): { keys, colors, fg, text } — default skor mRS 0–6.
+  stackModel(rows, cats) {
+    const L = this.L(); cats = cats || {};
+    const COLORS = cats.colors || ['#0D6B67', '#16B3AC', '#8FDCD7', '#FFD08A', '#FF8806', '#D93636', '#3A3D42'];
+    const FG = cats.fg || ['#FFFFFF', '#FFFFFF', '#0D3B39', '#4A3200', '#311A00', '#FFFFFF', '#FFFFFF'];
+    const TEXT = cats.text || ['Tidak ada gejala', 'Tidak ada disabilitas berarti', 'Disabilitas ringan', 'Disabilitas sedang', 'Disabilitas agak berat', 'Disabilitas berat (bedridden)', 'Meninggal dunia'];
+    const KEYS = cats.keys || ['0', '1', '2', '3', '4', '5', '6'];
     const self = this; const hv = null;
     const totals = rows.map(function (r) { return r.dist.reduce(function (a, b) { return a + b; }, 0); });
     const sc = this.nice(Math.max.apply(null, [1].concat(totals)));
@@ -1249,7 +1265,7 @@ class Component extends DCLogic {
           const before = r.dist.slice(0, on).reduce(function (a, b) { return a + b; }, 0);
           const center = (before + r.dist[on] / 2) / t * rowFrac * 100;
           const edge = center < 15 ? 'l' : center > 80 ? 'r' : 'c';
-          tip = { left: center.toFixed(2) + '%', tx: edge === 'l' ? '-12%' : edge === 'r' ? '-88%' : '-50%', arrow: edge === 'l' ? '12%' : edge === 'r' ? '88%' : '50%', color: COLORS[on], k: on, value: L.number(r.dist[on], 0) + ' pasien', pct: '(' + L.number(r.dist[on] / t * 100, 1) + '%)', text: TEXT[on] };
+          tip = { left: center.toFixed(2) + '%', tx: edge === 'l' ? '-12%' : edge === 'r' ? '-88%' : '-50%', arrow: edge === 'l' ? '12%' : edge === 'r' ? '88%' : '50%', color: COLORS[on], k: KEYS[on], value: L.number(r.dist[on], 0) + ' pasien', pct: '(' + L.number(r.dist[on] / t * 100, 1) + '%)', text: TEXT[on] };
         }
         return {
           hasTip: on !== null, tip: tip, _dist: r.dist, _t: t, _frac: rowFrac,
@@ -1258,9 +1274,9 @@ class Component extends DCLogic {
         };
       }),
       ticks: [0, 1, 2, 3, 4, 5].map(function (k) { return { label: L.number(sc.step * k, 0), left: (k * 20) + '%' }; }),
-      legend: TEXT.map(function (x, k) { return { k: k, text: x, color: COLORS[k] }; })
+      legend: TEXT.map(function (x, k) { return { k: KEYS[k], text: x, color: COLORS[k] }; })
     };
-    model._colors = COLORS; model._text = TEXT; this._stack = model;
+    model._colors = COLORS; model._text = TEXT; model._keys = KEYS; this._stack = model;
     return model;
   }
 
@@ -1274,7 +1290,7 @@ class Component extends DCLogic {
       const before = row._dist.slice(0, on).reduce(function (a, b) { return a + b; }, 0);
       const center = (before + row._dist[on] / 2) / row._t * row._frac * 100;
       const edge = center < 15 ? 'l' : center > 80 ? 'r' : 'c';
-      row.tip = { left: center.toFixed(2) + '%', tx: edge === 'l' ? '-12%' : edge === 'r' ? '-88%' : '-50%', arrow: edge === 'l' ? '12%' : edge === 'r' ? '88%' : '50%', color: m._colors[on], k: on, value: L.number(row._dist[on], 0) + ' pasien', pct: '(' + L.number(row._dist[on] / row._t * 100, 1) + '%)', text: m._text[on] };
+      row.tip = { left: center.toFixed(2) + '%', tx: edge === 'l' ? '-12%' : edge === 'r' ? '-88%' : '-50%', arrow: edge === 'l' ? '12%' : edge === 'r' ? '88%' : '50%', color: m._colors[on], k: m._keys[on], value: L.number(row._dist[on], 0) + ' pasien', pct: '(' + L.number(row._dist[on] / row._t * 100, 1) + '%)', text: m._text[on] };
     });
   }
 
@@ -1480,11 +1496,14 @@ class Component extends DCLogic {
       title: title, sub: sub || '', hasSub: !!sub,
       hasGroup: false, group: '', anchor: '', hasHead: false, head: '', headTop: '32px', hasHeadSub: hasKpis && !!sub,
       hasKpis: !!(opts.kpis && opts.kpis.length), kpis: opts.kpis || [],
+      // Kartu KPI: maksimal 4 per baris, lebar tetap 1/4 baris (min 200px) — tidak melebar mengisi baris.
+      kpiGrid: 'repeat(auto-fill, minmax(min(100%, max(200px, calc((100% - 48px) / 4))), 1fr))',
       hasKpiNote: !!opts.kpiNote, kpiNote: opts.kpiNote || '',
       hasTargets: !!(opts.targets && opts.targets.length), targets: opts.targets || [],
       panels: panels,
       grid: panels.length > 1 ? 'repeat(auto-fit, minmax(min(100%, ' + minW + '), 1fr))' : 'minmax(0, 1fr)',
       panelTop: '16px',
+      hasSubHead: !!opts.subHead, subHead: opts.subHead || '', subHeadNote: opts.subHeadNote || '',
       hasEndNote: !!opts.endNote, endNote: opts.endNote || ''
     };
   }
@@ -1514,7 +1533,7 @@ class Component extends DCLogic {
       const tones = { good: ['#E1F7F0', '#9CD9C3', '#40AE87'], bad: ['#FFEEEE', '#FF3A39', '#FF3A39'], none: ['rgba(255, 255, 255, 0.12)', 'rgba(255, 255, 255, 0.25)', '#FFFFFF'] }[tone];
       return {
         label: label, value: num(value, unit === 'episode' ? 0 : 1) + (unit === '%' && value !== null && value !== undefined ? '%' : ''), unit: unit, detail: detail,
-        unitSmall: unit === 'tahun' || unit === 'menit' ? unit : '',
+        unitSmall: unit === 'tahun' || unit === 'menit' || unit === 'hari' ? unit : '',
         delta: delta, up: up, down: down, tOk: false, tBad: false, pillBg: tones[0], pillBd: tones[1], pillFg: tones[2],
         deltaCaption: tone === 'none' ? 'tidak ada periode pembanding' : 'dari periode sebelumnya',
         open: function () { self.setState({ definition: { label: label, text: text } }); }
@@ -1531,6 +1550,31 @@ class Component extends DCLogic {
       const trend = L.timeSeries(data, f.start, f.end, f.gran === 'quarter' ? 3 : 1);
       const granTxt = f.gran === 'quarter' ? 'Agregasi triwulanan' : 'Agregasi bulanan'; const perGran = f.gran === 'quarter' ? 'per Triwulan' : 'per Bulan';
       const tgt = function (ok, label, note) { const c = ok === null ? ['#CACCCF', '#F1F2F3', '#313336'] : ok ? ['#9CD9C3', '#E1F7F0', '#40AE87'] : ['#FF3A39', '#FFEEEE', '#FF3A39']; return { bd: c[0], bg: c[1], fg: c[2], label: label, note: note }; };
+      // Target indikator: CT-Scan >90%, Door-to-Needle >80%, LOS ≤7 hari, Mortality <10%; trombolisis belum ditetapkan.
+      const isk = f.strokeType === 'Iskemik'; const allTypes = !f.strokeType || f.strokeType === 'all';
+      const losDetail = 'Rerata dari ' + num(s.los.n, 0) + ' episode' + (s.los.missing ? ' · ' + s.los.missing + ' tidak tercatat' : '');
+      const typeName = (L.strokeTypes.find(function (x) { return x[0] === (f.strokeType || 'all'); }) || L.strokeTypes[0])[1];
+      const TARGETS = { ct: { op: '>', v: 90, u: '%' }, therapy: null, needle: { op: '>', v: 80, u: '%' }, los: { op: '≤', v: 7, u: ' hari' }, mortality: { op: '<', v: 10, u: '%' } };
+      const meets = function (T, v) { return T.op === '>' ? v > T.v : T.op === '<' ? v < T.v : T.op === '≤' ? v <= T.v : v >= T.v; };
+      // Kartu indikator dengan target: pill status (Tercapai / Belum Tercapai) + caption target, menggantikan delta periode.
+      const kpiTarget = function (key, label, unit, detail, better) {
+        const T = TARGETS[key]; const r = s[key]; const v = r.value; unit = unit || '%';
+        const base = kpi(key, label, v, unit, detail !== undefined ? detail : L.ratioDetail(r), better || 'up', 'pp');
+        const valTxt = unit === '%' ? num(v, 1) + (v === null ? '' : '%') : base.value;
+        if (!T) return Object.assign(base, {
+          value: valTxt, unitSmall: unit === '%' ? '' : base.unitSmall, up: false, down: false, tOk: false, tBad: false,
+          delta: 'Belum ada target', pillBg: 'rgba(255, 255, 255, 0.12)', pillBd: 'rgba(255, 255, 255, 0.25)', pillFg: '#FFFFFF', deltaCaption: 'target belum ditetapkan',
+          open: function () { self.setState({ definition: { label: label, text: defs[key] + ' Target: belum ditetapkan.' } }); }
+        });
+        const none = v === null || v === undefined; const ok = !none && meets(T, v);
+        return Object.assign(base, {
+          value: valTxt, unitSmall: unit === '%' ? '' : base.unitSmall, up: false, down: false, tOk: false, tBad: false,
+          delta: none ? 'Belum ada data' : ok ? 'Tercapai' : 'Belum Tercapai',
+          pillBg: none ? 'rgba(255, 255, 255, 0.12)' : ok ? '#E1F7F0' : '#FFEEEE', pillBd: none ? 'rgba(255, 255, 255, 0.25)' : ok ? '#9CD9C3' : '#FF3A39', pillFg: none ? '#FFFFFF' : ok ? '#40AE87' : '#FF3A39',
+          deltaCaption: 'target ' + T.op + T.v + T.u,
+          open: function () { self.setState({ definition: { label: label, text: defs[key] + ' Target: ' + T.op + T.v + T.u + '.' } }); }
+        });
+      };
       const groupStart = function (secs, group, anchor) { if (secs.length) { const h = secs[0]; h.hasGroup = true; h.group = group; h.anchor = anchor; h.hasHead = true; h.head = group; if (!h.hasKpis) h.panelTop = '0px'; } return secs; };
       let kualitas = [], luaran = [], epi = [];
       const ringkasan = [this.section('Ringkasan Utama', 'Unit analisis: episode stroke unik', {
@@ -1549,54 +1593,47 @@ class Component extends DCLogic {
         const docFor = function (key) { return self.docModel(present.map(function (h) { return { label: h.name.replace('RSUP ', '').replace('RSUD ', ''), done: data.filter(function (e) { return e.facilityId === h.id && e[key] !== null; }).length, missing: data.filter(function (e) { return e.facilityId === h.id && e[key] === null; }).length }; })); };
         const d2nBars = present.reduce(function (acc, h) { const r = L.statistics(data.filter(function (e) { return e.facilityId === h.id; })).needle; if (r.value !== null) acc.push({ label: h.name, value: r.value }); return acc; }, []).sort(function (a, b) { return b.value - a.value; });
         const ctBars = present.reduce(function (acc, h) { const r = L.statistics(data.filter(function (e) { return e.facilityId === h.id; })).ct; if (r.value !== null) acc.push({ label: h.name, value: r.value }); return acc; }, []).sort(function (a, b) { return b.value - a.value; });
-        // PRD 5.7.2 KPI 1–3 target cards. CT-Scan target from the PRD; trombolisis & D2N targets are provisional (PRD has no number yet).
-        // PRD hanya menetapkan target CT-Scan (>90%); trombolisis & Door-to-Needle belum punya angka target.
-        const TARGETS = { ct: { op: '>', v: 90 }, therapy: null, needle: null };
-        // Green KPI card with target layout: status pill (Tercapai / Belum Tercapai) + "target >90%" caption instead of the period delta.
-        const kpiTarget = function (key, label) {
-          const T = TARGETS[key]; const v = s[key].value;
-          if (!T) return Object.assign(kpi(key, label, v, '%', L.ratioDetail(s[key]), 'up', 'pp'), {
-            value: num(v, 1) + (v === null ? '' : '%'), unitSmall: '', up: false, down: false, tOk: false, tBad: false,
-            delta: 'Belum ada target', pillBg: 'rgba(255, 255, 255, 0.12)', pillBd: 'rgba(255, 255, 255, 0.25)', pillFg: '#FFFFFF', deltaCaption: 'belum ditetapkan PRD',
-            open: function () { self.setState({ definition: { label: label, text: defs[key] + ' Target: belum ditetapkan di PRD.' } }); }
-          });
-          const none = v === null; const ok = !none && (T.op === '>' ? v > T.v : v >= T.v);
-          return Object.assign(kpi(key, label, v, '%', L.ratioDetail(s[key]), 'up', 'pp'), {
-            value: num(v, 1) + (none ? '' : '%'), unitSmall: '', up: false, down: false, tOk: false, tBad: false,
-            delta: none ? 'Belum ada data' : ok ? 'Tercapai' : 'Belum Tercapai',
-            pillBg: none ? 'rgba(255, 255, 255, 0.12)' : ok ? '#E1F7F0' : '#FFEEEE', pillBd: none ? 'rgba(255, 255, 255, 0.25)' : ok ? '#9CD9C3' : '#FF3A39', pillFg: none ? '#FFFFFF' : ok ? '#40AE87' : '#FF3A39',
-            deltaCaption: 'target ' + T.op + T.v + '%' + (T.provisional ? ' (sementara)' : ''),
-            open: function () { self.setState({ definition: { label: label, text: defs[key] + ' Target: ' + T.op + T.v + '%' + (T.provisional ? ' — target sementara; PRD belum menetapkan angka target, perlu konfirmasi tim produk.' : ' (PRD).') } }); }
-          });
-        };
         kualitas = [
           this.section('Ketepatan Waktu & Dokumentasi Klinis', 'Episode dengan data evaluasi valid', {
+            // Trombolisis & Door-to-Needle khusus iskemik. LOS tampil di Semua Jenis Stroke (tanpa target) dan Iskemik (target ≤7 hari).
+            // Urutan: CT-Scan → Rerata waktu CT-Scan → (iskemik: trombolisis, D2N, rerata D2N) → LOS.
             kpis: [
               kpiTarget('ct', 'CT-Scan ≤30 menit'),
+              kpi('meanCt', 'Rerata waktu CT-Scan', s.meanCt, 'menit', 'Seluruh episode dengan timestamp CT valid', 'down', 'rel')
+            ].concat(isk ? [
               kpiTarget('therapy', 'Proporsi trombolisis'),
               kpiTarget('needle', 'Door-to-Needle ≤60 menit'),
-              kpi('nihss', 'NIHSS tercatat', s.nihss.value, '%', L.ratioDetail(s.nihss), 'up', 'pp'),
-              kpi('preMrs', 'mRS pre-admisi tercatat', s.preMrs.value, '%', L.ratioDetail(s.preMrs), 'up', 'pp'),
-              kpi('meanCt', 'Rerata waktu CT-Scan', s.meanCt, 'menit', 'Seluruh episode dengan timestamp CT valid', 'down', 'rel'),
-              kpi('meanNeedle', 'Rerata Door-to-Needle', s.meanNeedle, 'menit', 'Episode trombolisis dengan timestamp valid', 'down', 'rel')
-            ],
-            kpiNote: 'Onset <4,5 jam untuk CT-Scan dan trombolisis. Data tidak diketahui dikeluarkan dari denominator terkait. Target CT-Scan ≤30 menit >90% (PRD); target trombolisis dan Door-to-Needle belum ditetapkan di PRD.',
+              kpi('meanNeedle', 'Rerata Door-to-Needle', s.meanNeedle, 'menit', 'Episode trombolisis dengan timestamp valid', 'down', 'rel'),
+              kpiTarget('los', 'Rerata Length of Stay (LOS)', 'hari', losDetail, 'down')
+            ] : allTypes ? [
+              kpi('los', 'Rerata Length of Stay (LOS)', s.los.value, 'hari', losDetail, 'down', 'rel')
+            ] : []),
+            kpiFixed: true,
+            // kpiNote dihapus atas permintaan.
             panels: []
           }),
           // PRD indikator 1–3: donut charts (same numerators/denominators as the KPI cards above).
           this.section('Proporsi Ketepatan Penanganan', '', { minW: '340px', panels: [
             this.panel('Proporsi CT-Scan ≤30 Menit', { sub: 'Pasien onset <4,5 jam dengan waktu CT valid', desc: defs.ct, donut: s.ct.denominator ? this.donutModel([{ label: 'CT-Scan ≤30 menit', value: s.ct.numerator }, { label: 'CT-Scan >30 menit', value: s.ct.denominator - s.ct.numerator }], num(s.ct.denominator, 0), 'Pasien onset <4,5 jam', ['#128F8A', '#FF8806']) : null, empty: s.ct.denominator ? '' : 'Belum ada pasien onset <4,5 jam dengan waktu CT valid.' }),
-            this.panel('Proporsi Trombolisis', { sub: 'Pasien iskemik onset <4,5 jam', desc: defs.therapy, donut: s.therapy.denominator ? this.donutModel([{ label: 'Dilakukan trombolisis', value: s.therapy.numerator }, { label: 'Tidak dilakukan', value: s.therapy.denominator - s.therapy.numerator }], num(s.therapy.denominator, 0), 'Iskemik onset <4,5 jam', ['#128F8A', '#FF8806']) : null, empty: s.therapy.denominator ? '' : 'Belum ada pasien iskemik onset <4,5 jam.' }),
+          ].concat(isk ? [
+            this.panel('Proporsi Trombolisis', { sub: 'Seluruh kasus stroke iskemik', desc: defs.therapy, donut: s.therapy.denominator ? this.donutModel([{ label: 'Dilakukan trombolisis', value: s.therapy.numerator }, { label: 'Tidak dilakukan', value: s.therapy.denominator - s.therapy.numerator }], num(s.therapy.denominator, 0), 'Kasus iskemik', ['#128F8A', '#FF8806']) : null, empty: s.therapy.denominator ? '' : 'Belum ada kasus stroke iskemik.' }),
             this.panel('Proporsi Door-to-Needle ≤60 Menit', { sub: 'Pasien trombolisis dengan waktu valid', desc: defs.needle, donut: s.needle.denominator ? this.donutModel([{ label: 'D2N ≤60 menit', value: s.needle.numerator }, { label: 'D2N >60 menit', value: s.needle.denominator - s.needle.numerator }], num(s.needle.denominator, 0), 'Pasien trombolisis', ['#128F8A', '#FF8806']) : null, empty: s.needle.denominator ? '' : 'Belum ada pasien trombolisis dengan waktu valid.' })
-          ] }),
+          ] : []) }),
           // PRD 5.7.2 KPI 1–2: bar chart bulanan (CT-Scan dengan target >90%), KPI 6–7: card metric + trend line.
-          this.section('Tren Ketepatan Penanganan', granTxt, { panels: [
-            this.panel('Proporsi CT-Scan ≤30 Menit ' + perGran, { desc: defs.ct, line: this.lineModel(trend, [{ key: 'ct', label: 'CT-Scan ≤30 menit (onset <4,5 jam)', color: '#128F8A' }], '%', { bar: true, target: 90, targetLabel: '>90%' }) }),
-            this.panel('Proporsi Trombolisis pada Onset <4,5 Jam ' + perGran, { desc: defs.therapy, line: this.lineModel(trend, [{ key: 'therapy', label: 'Trombolisis', color: '#16B3AC' }], '%', { bar: true }) })
-          ] }),
-          this.section('Rata-rata Waktu Penanganan', 'Seluruh episode dengan timestamp valid', { panels: [
-            this.panel('Tren Rata-rata Waktu CT-Scan & Door-to-Needle', { sub: 'Seluruh episode dengan timestamp valid · dalam menit', desc: defs.meanCt + ' ' + defs.meanNeedle, line: this.lineModel(trend, [{ key: 'meanCt', label: 'Rata-rata waktu CT-Scan' }, { key: 'meanNeedle', label: 'Rata-rata Door-to-Needle' }], 'menit') })
-          ] }),
+          this.section('Tren Ketepatan Penanganan', granTxt, { minW: isk ? '340px' : undefined, panels: [
+            this.panel('Proporsi CT-Scan ≤30 Menit ' + perGran, { desc: defs.ct, line: this.lineModel(trend, [{ key: 'ct', label: 'CT-Scan ≤30 menit (onset <4,5 jam)', color: '#128F8A' }], '%', { target: 90, targetLabel: '>90%' }) }),
+          ].concat(isk ? [
+            this.panel('Proporsi Trombolisis ' + perGran, { desc: defs.therapy, line: this.lineModel(trend, [{ key: 'therapy', label: 'Trombolisis', color: '#16B3AC' }], '%') }),
+            this.panel('Proporsi Door-to-Needle ≤60 Menit ' + perGran, { desc: defs.needle, line: this.lineModel(trend, [{ key: 'needle', label: 'Door-to-Needle ≤60 menit', color: '#128F8A' }], '%', { target: 80, targetLabel: '>80%' }) })
+          ] : []) }),
+          this.section(isk || allTypes ? 'Rata-rata Waktu Penanganan & Lama Rawat' : 'Rata-rata Waktu Penanganan', 'Seluruh episode dengan timestamp valid', { panels: isk ? [
+            this.panel('Tren Rata-rata Waktu CT-Scan & Door-to-Needle', { sub: 'Seluruh episode dengan timestamp valid · dalam menit', desc: defs.meanCt + ' ' + defs.meanNeedle, line: this.lineModel(trend, [{ key: 'meanCt', label: 'Rata-rata waktu CT-Scan' }, { key: 'meanNeedle', label: 'Rata-rata Door-to-Needle' }], 'menit') }),
+            this.panel('Tren Rata-rata Length of Stay (LOS)', { sub: 'Episode stroke iskemik dengan LOS tercatat · dalam hari', desc: defs.los, line: this.lineModel(trend, [{ key: 'los', label: 'Rata-rata LOS', color: '#16B3AC' }], 'hari', { target: 7, targetLabel: '≤7 hari' }) })
+          ] : [
+            this.panel('Tren Rata-rata Waktu CT-Scan', { sub: 'Seluruh episode dengan timestamp valid · dalam menit', desc: defs.meanCt, line: this.lineModel(trend, [{ key: 'meanCt', label: 'Rata-rata waktu CT-Scan' }], 'menit') })
+          ].concat(allTypes ? [
+            this.panel('Tren Rata-rata Length of Stay (LOS)', { sub: 'Seluruh episode stroke dengan LOS tercatat · dalam hari', desc: defs.los, line: this.lineModel(trend, [{ key: 'los', label: 'Rata-rata LOS', color: '#16B3AC' }], 'hari') })
+          ] : []) }),
           // Disembunyikan sementara atas permintaan (bisa dipakai lagi): grafik Dokumentasi NIHSS & mRS Pre-admisi per fasyankes.
           // this.section('Kelengkapan Dokumentasi per Fasyankes', present.length + ' fasyankes dengan episode terbanyak', { panels: [this.panel('Dokumentasi NIHSS', { doc: docFor('nihss') }), this.panel('Dokumentasi mRS Pre-admisi', { doc: docFor('preMrs') })] }),
           // PRD 5.7.2 KPI 3: Door-to-Needle — horizontal bar comparison antar fasyankes.
@@ -1613,37 +1650,43 @@ class Component extends DCLogic {
             empty: r.denominator ? '' : 'Hasil follow-up belum tersedia.'
           });
         });
+        // Kategori mRS follow-up: 0–2 mandiri, 3 ketergantungan sedang, 4–5 ketergantungan berat.
+        const grp3 = function (d) { return [d[0] + d[1] + d[2], d[3], d[4] + d[5]]; };
+        const MRS3 = { keys: ['0–2', '3', '4–5'], text: ['Mandiri', 'Ketergantungan sedang', 'Ketergantungan berat'], colors: ['#128F8A', '#FFB020', '#D93636'], fg: ['#FFFFFF', '#4A3200', '#FFFFFF'] };
         luaran = [
           this.section('Luaran Saat Pulang & Follow-up', 'Kohort episode berdasarkan tanggal admisi', {
             kpis: [
               kpi('discharge', 'mRS 0–2 saat pulang', s.discharge.value, '%', L.ratioDetail(s.discharge), 'up', 'pp'),
-              kpi('mortality', 'In-Hospital Mortality', s.mortality.value, '%', L.ratioDetail(s.mortality), 'down', 'pp'),
+              kpiTarget('mortality', 'In-Hospital Mortality', '%', L.ratioDetail(s.mortality), 'down'),
               kpi('follow3', 'Perbaikan Klinis & Disabilitas · 3 bulan', s.follow3.value, '%', L.ratioDetail(s.follow3), 'up', 'pp'),
               kpi('follow6', 'Perbaikan Klinis & Disabilitas · 6 bulan', s.follow6.value, '%', L.ratioDetail(s.follow6), 'up', 'pp')
             ],
             panels: [
-              this.panel('Luaran Fungsional Saat Pulang', {
-                desc: defs.discharge,
-                donut: s.discharge.denominator ? this.donutModel([{ label: 'mRS 0–2', value: s.discharge.numerator }, { label: 'mRS ≥3', value: s.discharge.poor }, { label: 'Tidak tercatat', value: s.discharge.missing }], num(s.discharge.denominator, 0), 'Total pasien', ['#128F8A', '#FF8806', '#CACCCF']) : null,
-                empty: s.discharge.denominator ? '' : 'Belum ada pasien pada periode ini.',
-                sub: 'Proporsi terhadap total pasien · meninggal dihitung sebagai mRS ≥3'
-              }),
-              this.panel('In-Hospital Mortality per Jenis Stroke', { desc: defs.mortality, info: true, sub: 'Populasi: pasien dirawat · % meninggal per ' + (f.gran === 'quarter' ? 'triwulan' : 'bulan') + ' · untuk menilai efektivitas terapi', stats: [self.stat('Pasien dirawat', num(s.mortality.denominator, 0), { sub: ' pasien' }), self.stat('Meninggal · keseluruhan', num(s.mortality.numerator, 0), { sub: ' (' + num(s.mortality.value, 1) + '%)', dot: '#F02D2D' })], line: this.lineModel(trend, [{ key: 'mortality', label: 'Stroke keseluruhan', color: '#F02D2D' }, { key: 'mortIsk', label: 'Iskemik (I63)', color: '#16B3AC' }, { key: 'mortHem', label: 'Hemoragik (I61–I62)', color: '#FF8806' }, { key: 'mortSah', label: 'Subarachnoid (I60)', color: '#8B5CF6' }], '%', { autoScale: true, extra: function (r) { return [{ label: 'Pasien dirawat', color: '#CACCCF', value: num(r.total, 0) + ' pasien' }, { label: 'Meninggal', color: '#CACCCF', value: num(r.deaths, 0) + ' pasien' }]; } }) })
+              this.panel(f.strokeType && f.strokeType !== 'all' ? 'In-Hospital Mortality · Stroke ' + typeName : 'In-Hospital Mortality per Jenis Stroke', { desc: defs.mortality + ' Target <10%.', info: true, sub: 'Populasi: pasien dirawat · % meninggal per ' + (f.gran === 'quarter' ? 'triwulan' : 'bulan') + ' · target <10% · untuk menilai efektivitas terapi', stats: [self.stat('Pasien dirawat', num(s.mortality.denominator, 0), { sub: ' pasien' }), self.stat(f.strokeType && f.strokeType !== 'all' ? 'Meninggal · ' + typeName.toLowerCase() : 'Meninggal · keseluruhan', num(s.mortality.numerator, 0), { sub: ' (' + num(s.mortality.value, 1) + '%)', dot: ({ Iskemik: '#16B3AC', Hemoragik: '#FF8806', Subarachnoid: '#8B5CF6' })[f.strokeType] || '#F02D2D' })], line: this.lineModel(trend, ({ all: [{ key: 'mortality', label: 'Stroke keseluruhan', color: '#F02D2D' }, { key: 'mortIsk', label: 'Iskemik (I63)', color: '#16B3AC' }, { key: 'mortHem', label: 'Hemoragik (I61–I62)', color: '#FF8806' }, { key: 'mortSah', label: 'Subarachnoid (I60)', color: '#8B5CF6' }], Iskemik: [{ key: 'mortIsk', label: 'Iskemik (I63)', color: '#16B3AC' }], Hemoragik: [{ key: 'mortHem', label: 'Hemoragik (I61–I62)', color: '#FF8806' }], Subarachnoid: [{ key: 'mortSah', label: 'Subarachnoid (I60)', color: '#8B5CF6' }] })[f.strokeType || 'all'], '%', { autoScale: true, extra: function (r) { return [{ label: 'Pasien dirawat', color: '#CACCCF', value: num(r.total, 0) + ' pasien' }, { label: 'Meninggal', color: '#CACCCF', value: num(r.deaths, 0) + ' pasien' }]; } }) })
             ]
           }),
-          this.section('Follow-up Kohort Stroke', 'Eligibility per 28 Oktober 2026', { panels: follow }),
-          this.section('Distribusi mRS', 'Jumlah pasien per skor mRS 0–6 · skor tidak tercatat tidak ditampilkan', { panels: [this.panel('Distribusi mRS Saat Pulang & Follow-up', { stack: this.stackModel([{ label: 'Saat pulang', dist: s.discharge.dist }, { label: 'FU 3 bulan', dist: s.follow3.dist }, { label: 'FU 6 bulan', dist: s.follow6.dist }]), note: 'mRS 0–2 = luaran fungsional baik. Pasien meninggal saat rawat inap (mRS 6) tidak masuk kohort follow-up, sehingga FU 3 dan 6 bulan hanya berisi skor 0–5.' })], endNote: 'Hasil follow-up hanya mewakili episode dengan hasil tersedia, bukan seluruh kasus. Episode meninggal saat rawat inap tidak termasuk kohort follow-up.' })
+          // Disembunyikan atas permintaan (redundan dengan Distribusi mRS saat Follow-up): this.section('Follow-up Kohort Stroke', 'Eligibility per 28 Oktober 2026', { panels: follow }),
+          this.section('Distribusi mRS', 'Jumlah pasien per kategori mRS · hanya hasil follow-up tersedia', { panels: [this.panel('Distribusi mRS saat Follow-up', { stack: this.stackModel([{ label: 'FU 3 bulan', dist: grp3(s.follow3.dist) }, { label: 'FU 6 bulan', dist: grp3(s.follow6.dist) }], MRS3) })], endNote: 'Hasil follow-up hanya mewakili episode dengan hasil tersedia, bukan seluruh kasus. Episode meninggal saat rawat inap tidak termasuk kohort follow-up.' })
         ];
       }
       {
+        const SEV = ['#128F8A', '#FFB020', '#D93636'];
+        const bucket = function (key, cut) { const rows = data.filter(function (e) { return e[key] !== null && e[key] !== undefined; }); const c = [0, 0, 0]; rows.forEach(function (e) { c[cut(e[key])]++; }); return { n: rows.length, missing: data.length - rows.length, c: c }; };
+        const nih = bucket('nihss', function (v) { return v <= 4 ? 0 : v <= 15 ? 1 : 2; });
+        const mrsIn = bucket('preMrs', function (v) { return v <= 2 ? 0 : v === 3 ? 1 : 2; });
         const ages = L.ageGroups.map(function (label) { return { label: label, count: data.filter(function (e) { return L.ageGroup(e.age) === label; }).length }; });
         epi = [
           this.section('Tren Kasus Stroke', granTxt, { panels: [this.panel('Tren Kasus Stroke', { sub: 'Total kasus, kasus baru, dan kasus berulang · ' + granTxt.toLowerCase(), line: this.lineModel(trend, [{ key: 'total', label: 'Total kasus' }, { key: 'newCases', label: 'Kasus baru' }, { key: 'recurrent', label: 'Kasus berulang' }]) })] }),
           this.section('Sebaran Kasus Stroke', 'Arahkan kursor ke provinsi untuk rincian · klik nama provinsi untuk memfilter', { panels: [this.geoPanel(data, f)] }),
           this.section('Karakteristik Kasus Stroke', '', { minW: '340px', panels: [
-            this.panel('Distribusi Jenis Stroke', { donut: this.donutModel(L.grouped(data, function (e) { return e.stroke; }), num(s.total, 0), 'Total kasus') }),
+            this.panel('Distribusi Jenis Stroke', { donut: this.donutModel(L.grouped(data, L.strokeTypeOf), num(s.total, 0), 'Total kasus') }),
             this.panel('Distribusi Jenis Kelamin', { donut: this.donutModel(L.grouped(data, function (e) { return e.gender; }), num(s.total, 0), 'Total kasus') }),
             this.panel('Distribusi Kelompok Usia', { bars: this.barsModel(ages.map(function (a) { return { label: a.label, value: a.count / (s.total || 1) * 100, count: a.count }; }), fmtPct, null, function (r) { return r.label + ': ' + num(r.count, 0) + ' episode'; }), barLabelW: '90px' })
+          ] }),
+          // Kondisi pasien saat datang: denominator = pasien dengan skor tercatat; skor kosong tidak masuk kategori mana pun.
+          this.section('Kondisi Pasien Saat Datang', '', { panels: [
+            this.panel('Tingkat Keparahan Stroke', { sub: 'Distribusi skor NIHSS saat pasien datang', desc: 'Kategori NIHSS saat admisi: Ringan 0–4, Sedang 5–15, Berat 16–42. Persentase = pasien per kategori dibagi pasien dengan skor NIHSS tercatat; skor tidak tercatat tidak dihitung.', donut: nih.n ? this.donutModel([{ label: 'Ringan', sub: 'NIHSS 0–4', value: nih.c[0] }, { label: 'Sedang', sub: 'NIHSS 5–15', value: nih.c[1] }, { label: 'Berat', sub: 'NIHSS 16–42', value: nih.c[2] }], num(nih.n, 0), 'Pasien dengan NIHSS', SEV) : null, empty: nih.n ? '' : 'Belum ada pasien dengan skor NIHSS tercatat.', note: 'Skor NIHSS tidak tercatat: ' + num(nih.missing, 0) + ' pasien (tidak masuk perhitungan).' }),
+            this.panel('Tingkat Disabilitas Pasien', { sub: 'Distribusi skor mRS saat pasien datang', desc: 'Kategori mRS pre-admisi: Mandiri 0–2, Ketergantungan sedang 3, Ketergantungan berat 4–5. Persentase = pasien per kategori dibagi pasien dengan skor mRS tercatat; skor tidak tercatat tidak dihitung.', donut: mrsIn.n ? this.donutModel([{ label: 'Mandiri', sub: 'mRS 0–2', value: mrsIn.c[0] }, { label: 'Ketergantungan sedang', sub: 'mRS 3', value: mrsIn.c[1] }, { label: 'Ketergantungan berat', sub: 'mRS 4–5', value: mrsIn.c[2] }], num(mrsIn.n, 0), 'Pasien dengan mRS', SEV) : null, empty: mrsIn.n ? '' : 'Belum ada pasien dengan skor mRS tercatat.', note: 'Skor mRS tidak tercatat: ' + num(mrsIn.missing, 0) + ' pasien (tidak masuk perhitungan).' })
           ] })
         ];
         // Peringkat fasyankes: still computed (kept for later use), hidden from the UI for now.
@@ -1730,7 +1773,7 @@ class Component extends DCLogic {
     let dialogOpen = false;
     if (st.modal === 'definitions') {
       dialogOpen = true;
-      dialog = Object.assign({}, dialog, { title: 'Definisi indikator registry stroke', sub: 'Data sintetis untuk validasi dashboard, bukan layanan klinis operasional.', rows: Object.keys(defs).map(function (k) { return { h: L.defLabels[k], p: defs[k] }; }), hasWarn: true, warn: 'Validasi tim produk/data: PRD menyebut 14 indikator, pemetaan FHIR menyebut 12. Implementasi mengikuti indikator yang dijabarkan, bukan menambahkan KPI baru. Kohort mortalitas, mRS pulang, riwayat kasus baru/berulang, kontraindikasi trombolisis, dan keterkaitan encounter perlu persetujuan sebelum data aktual digunakan. Dataset dummy: 4.800 episode sintetis Januari 2025–28 Oktober 2026 di 38 provinsi. Provinsi dan kabupaten/kota mengikuti lokasi fasyankes (PRD 10.2): setiap kabupaten/kota pelapor memiliki satu fasyankes rujukan stroke sintetis, ditambah 10 rumah sakit rujukan utama; episode disebar dengan bobot kira-kira sebanding jumlah penduduk. Sekitar 5% kabupaten/kota sengaja tanpa fasyankes pelapor. Identitas kasus disintesis. Target kinerja mengikuti PRD: CT-Scan ≤30 menit >90%; target proporsi trombolisis (≥85%) dan Door-to-Needle ≤60 menit (≥75%) masih sementara karena PRD belum menetapkan angkanya. Perbandingan pada kartu indikator dihitung terhadap periode dengan panjang sama tepat sebelum periode terpilih.' });
+      dialog = Object.assign({}, dialog, { title: 'Definisi indikator registry stroke', sub: 'Data sintetis untuk validasi dashboard, bukan layanan klinis operasional.', rows: Object.keys(defs).map(function (k) { return { h: L.defLabels[k], p: defs[k] }; }), hasWarn: true, warn: 'Validasi tim produk/data: PRD menyebut 14 indikator, pemetaan FHIR menyebut 12. Implementasi mengikuti indikator yang dijabarkan, bukan menambahkan KPI baru. Kohort mortalitas, mRS pulang, riwayat kasus baru/berulang, kontraindikasi trombolisis, dan keterkaitan encounter perlu persetujuan sebelum data aktual digunakan. Dataset dummy: 4.800 episode sintetis Januari 2025–28 Oktober 2026 di 38 provinsi. Provinsi dan kabupaten/kota mengikuti lokasi fasyankes (PRD 10.2): setiap kabupaten/kota pelapor memiliki satu fasyankes rujukan stroke sintetis, ditambah 10 rumah sakit rujukan utama; episode disebar dengan bobot kira-kira sebanding jumlah penduduk. Sekitar 5% kabupaten/kota sengaja tanpa fasyankes pelapor. Identitas kasus disintesis. Target kinerja: CT-Scan ≤30 menit >90% dan In-Hospital Mortality <10% (semua jenis stroke); Door-to-Needle ≤60 menit >80% dan LOS ≤7 hari (khusus iskemik); target trombolisis belum ditetapkan. Indikator khusus iskemik hanya tampil saat filter Jenis Stroke = Iskemik. Perbandingan pada kartu indikator dihitung terhadap periode dengan panjang sama tepat sebelum periode terpilih.' });
     } else if (st.modal === 'notification') {
       dialogOpen = true;
       dialog = Object.assign({}, dialog, { title: 'Notifikasi', sub: 'Data sintetis untuk validasi dashboard, bukan layanan klinis operasional.', rows: [{ h: 'Pembaruan simulasi tersedia', p: 'Snapshot ' + L.SNAPSHOT + ' · ' + L.episodes.length + ' episode sintetis.' }, { h: 'Integrasi data aktual belum tersedia', p: 'Dashboard ini belum menerima data RME melalui SATUSEHAT.' }] });
@@ -1836,6 +1879,9 @@ class Component extends DCLogic {
       }),
       dd('jk', 'Jenis kelamin', f.gender === 'all' ? 'Semua Jenis Kelamin' : f.gender, {
         options: [['all', 'Semua Jenis Kelamin'], ['Laki-laki', 'Laki-laki'], ['Perempuan', 'Perempuan']].map(function (g) { return opt(g[1], '', f.gender === g[0], pickClose({ gender: g[0] })); })
+      }),
+      dd('jenis', 'Jenis stroke', (L.strokeTypes.find(function (x) { return x[0] === (f.strokeType || 'all'); }) || L.strokeTypes[0])[1], {
+        options: L.strokeTypes.map(function (x) { return opt(x[1], x[2], (f.strokeType || 'all') === x[0], pickClose({ strokeType: x[0] })); })
       })
     ];
     const dropdowns = SHOW_YEAR_MONTH ? allDropdowns : allDropdowns.slice(2);
@@ -1848,7 +1894,7 @@ class Component extends DCLogic {
       showDashboard: function () { self.setState({ tab: 'Dashboard', hover: null }); },
       isDetail: tab === 'Detail Kasus',
       faqs: [
-        { q: 'Bagaimana Cara Membaca Dashboard?', a: 'Gunakan Filter Data untuk memilih periode, wilayah, fasyankes, umur, dan jenis kelamin. Seluruh kartu dan grafik akan menyesuaikan. Arahkan kursor ke grafik untuk melihat rincian angka per bulan atau per provinsi.' },
+        { q: 'Bagaimana Cara Membaca Dashboard?', a: 'Gunakan Filter Data untuk memilih periode, wilayah, fasyankes, umur, jenis kelamin, dan jenis stroke. Seluruh kartu dan grafik akan menyesuaikan. Arahkan kursor ke grafik untuk melihat rincian angka per bulan atau per provinsi.' },
         { q: 'Data yang Dicari Tidak Tersedia, Bagaimana Cara Mengajukan Permintaan Data?', a: 'Ajukan permintaan melalui menu Request Data di bagian bawah halaman, atau hubungi helpdesk@kemkes.go.id dengan menyebutkan indikator, periode, dan wilayah yang dibutuhkan.' },
         { q: 'Dari Mana Data yang Tersedia Bersumber?', a: 'Data berasal dari registry stroke yang dikirim fasyankes ke SATUSEHAT. Data yang ditampilkan saat ini adalah data simulasi untuk validasi dashboard.' }
       ].map(function (q, i) { const open = st.faqOpen === i; return Object.assign(q, { open: open, rot: open ? '45deg' : '0deg', toggle: function () { self.setState({ faqOpen: open ? null : i }); } }); }),
